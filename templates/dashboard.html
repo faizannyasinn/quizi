@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h1 style="font-size: 32px;">Welcome, {{ username }} 👋</h1>
+  <p style="color: var(--muted); margin-top: 8px;">
+    Ready to test your knowledge? Choose an option below.
+  </p>
+  <div class="grid" style="margin-top: 16px;">
+    <a class="btn btn-primary" href="{{ url_for('quiz') }}">New Quiz</a>
+    <a class="btn" href="{{ url_for('history') }}">History</a>
+    <a class="btn" href="{{ url_for('leaderboard') }}">Leaderboard</a>
+  </div>
+</div>
+{% endblock %}

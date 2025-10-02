@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+{% if mode == "select" %}
+  <div class="card">
+    <h2>New Quiz</h2>
+    <p style="color: var(--muted);">Choose difficulty to start a 3-minute, 20-question quiz.</p>
+    <div class="actions" style="margin-top: 12px;">
+      <a class="btn btn-success" href="{{ url_for('quiz') }}?difficulty=Easy">Easy</a>
+      <a class="btn btn-primary" href="{{ url_for('quiz') }}?difficulty=Medium">Medium</a>
+      <a class="btn btn-danger" href="{{ url_for('quiz') }}?difficulty=Hard">Hard</a>
+    </div>
+  </div>
+{% elif mode == "quiz" %}
+  <div class="card quiz-card" data-per-question-nav="1">
+    <div style="display:flex; justify-content: space-between; align-items:center;">
+      <h2>{{ difficulty }} Quiz</h2>
+      <div id="countdown" class="timer" data-seconds="{{ seconds }}">Time Left: 3:00</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-bar" id="progress-bar"></div>
+    </div>
+
+    <div class="question-nav" id="question-nav">
+      {% for q in questions %}
+        <button type="button" class="qdot" data-index="{{ loop.index0 }}">{{ loop.index }}</button>
+      {% endfor %}
+    </div>
+
+    <form id="quiz-form" method="post" action="{{ url_for('submit_quiz') }}" style="margin-top: 12px;">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="cheated" id="cheated-flag" value="0">
+      <input type="hidden" name="time_left" id="time-left-input" value="{{ seconds }}">
+      {% for q in questions %}
+        <div class="question">
+          <div style="font-weight:700;">Q{{ loop.index }}. {{ q.text }}</div>
+          <div class="options">
+            {% for choice in q.choices %}
+              <label class="option">
+                <input type="radio" name="q_{{ q.id }}" value="{{ loop.index0 }}">
+                <span>{{ ['A','B','C','D'][loop.index0] }}. {{ choice }}</span>
+              </label>
+            {% endfor %}
+          </div>
+        </div>
+      {% endfor %}
+      <div class="actions">
+        <button type="button" class="btn" id="prev-btn">Previous</button>
+        <button type="button" class="btn btn-primary" id="next-btn">Next</button>
+        <button type="submit" class="btn btn-success" id="submit-btn">Submit</button>
+        <a class="btn" href="{{ url_for('dashboard') }}">Cancel</a>
+      </div>
+    </form>
+  </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Leaderboard — Top 10 (Attempts + Performance)</h2>
+  {% if rows %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>User</th>
+          <th>Attempts</th>
+          <th>Avg %</th>
+          <th>Best %</th>
+          <th>Rank Score</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for row in rows %}
+          <tr>
+            <td class="rank">{{ loop.index }}</td>
+            <td>{{ row.username }}</td>
+            <td>{{ row.attempts }}</td>
+            <td>{{ row.avg }}%</td>
+            <td>{{ row.best }}%</td>
+            <td>{{ row.score }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p style="color:var(--muted);">No entries yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

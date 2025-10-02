@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div id="result-box" class="card" data-status="{{ label }}">
+  <h2>Result</h2>
+  <p style="margin-top: 6px;">Difficulty: <b>{{ difficulty }}</b></p>
+  <h1 style="margin: 10px 0;">{{ percentage }}% ({{ correct }}/{{ total }})</h1>
+  <p style="font-size: 18px;">
+    {% if label == "LEGEND" %} 🎉 LEGEND!
+    {% elif label == "EXCELLENT" %} EXCELLENT!
+    {% elif label == "GOOD" %} GOOD!
+    {% elif label == "NOT BAD" %} NOT BAD!
+    {% else %} YOU FAILED 😕
+    {% endif %}
+  </p>
+
+  {% if cheated %}
+    <div id="result-popup" class="result-popup result-danger">Anti‑cheat triggered: Tab switched → Auto‑submitted with 0 marks.</div>
+  {% else %}
+    {% if label == "YOU FAILED" %}
+      <div id="result-popup" class="result-popup result-danger">YOU FAILED — result not saved.</div>
+    {% else %}
+      {% if label == "LEGEND" %}
+        <div id="result-popup" class="result-popup result-success">LEGEND! 100% — Party time 🎉</div>
+      {% elif label == "EXCELLENT" %}
+        <div id="result-popup" class="result-popup result-success">EXCELLENT!</div>
+      {% elif label == "GOOD" %}
+        <div id="result-popup" class="result-popup result-success">GOOD!</div>
+      {% elif label == "NOT BAD" %}
+        <div id="result-popup" class="result-popup result-success">NOT BAD!</div>
+      {% endif %}
+      {% if saved %}
+        <p style="color: var(--muted); margin-top:10px;">Saved to your history.</p>
+      {% endif %}
+    {% endif %}
+  {% endif %}
+
+  <div class="actions" style="margin-top: 16px;">
+    <a class="btn btn-primary" href="{{ url_for('quiz') }}">New Quiz</a>
+    <a class="btn" href="{{ url_for('history') }}">History</a>
+    <a class="btn" href="{{ url_for('leaderboard') }}">Leaderboard</a>
+    <a class="btn" href="{{ url_for('dashboard') }}">Dashboard</a>
+  </div>
+</div>
+{% endblock %}

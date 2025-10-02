@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="max-width:480px; margin: 40px auto;">
+  <h2>Create Account</h2>
+  <form method="post" style="margin-top: 16px;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <label class="label" for="username">Username</label>
+    <input class="input" type="text" name="username" id="username" required>
+
+    <label class="label" for="password" style="margin-top:12px;">Password</label>
+    <input class="input" type="password" name="password" id="password" required>
+
+    <label class="label" for="confirm" style="margin-top:12px;">Confirm Password</label>
+    <input class="input" type="password" name="confirm" id="confirm" required>
+
+    <div class="actions">
+      <button class="btn btn-success" type="submit">Register</button>
+      <a href="{{ url_for('login') }}" class="btn">Back to Login</a>
+    </div>
+  </form>
+  <p style="color:var(--muted); margin-top:10px;">
+    Password must be 8+ chars with upper, lower, digit, and special character.
+  </p>
+</div>
+{% endblock %}

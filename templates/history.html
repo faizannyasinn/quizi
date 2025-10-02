@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h2>Your History</h2>
+  {% if results %}
+    <table class="table">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Difficulty</th>
+          <th>Score</th>
+          <th>Percentage</th>
+          <th>Grade</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+          <tr>
+            <td>{{ r.created_at.strftime("%Y-%m-%d %H:%M") }}</td>
+            <td>{{ r.difficulty }}</td>
+            <td>{{ r.score }}/{{ r.total_questions }}</td>
+            <td>{{ r.percentage }}%</td>
+            <td>{{ r.grade_label() }}</td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+
+    {% if pagination and pagination.pages > 1 %}
+      <div class="actions" style="justify-content: space-between;">
+        <div>
+          {% if pagination.has_prev %}
+            <a class="btn" href="{{ url_for('history', page=pagination.prev_num) }}">← Prev</a>
+          {% else %}
+            <button class="btn" disabled>← Prev</button>
+          {% endif %}
+        </div>
+        <div style="color:var(--muted);">Page {{ pagination.page }} of {{ pagination.pages }}</div>
+        <div>
+          {% if pagination.has_next %}
+            <a class="btn" href="{{ url_for('history', page=pagination.next_num) }}">Next →</a>
+          {% else %}
+            <button class="btn" disabled>Next →</button>
+          {% endif %}
+        </div>
+      </div>
+    {% endif %}
+
+  {% else %}
+    <p style="color:var(--muted);">No saved results yet. Score 70%+ to save attempts.</p>
+  {% endif %}
+</div>
+{% endblock %}
